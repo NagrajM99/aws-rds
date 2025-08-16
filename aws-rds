@@ -1,0 +1,34 @@
+1. provider.tf
+provider "aws" {
+  region = "us-east-1"  
+}
+
+2. resource.tf
+resource "aws_db_instance" "myrds" {
+  allocated_storage    = 20
+  engine               = "mysql"
+  engine_version       = "8.0"
+  instance_class       = "db.t3.micro"
+  username             = var.db_username
+  password             = var.db_password
+  parameter_group_name = "default.mysql8.0"
+  skip_final_snapshot  = true
+}
+
+3. variable.tf
+variable "db_username" {
+  description = "Username for the RDS instance"
+  type        = string
+  default     = "admin"
+}
+
+variable "db_password" {
+  description = "Password for the RDS instance"
+  type        = string
+  sensitive   = true
+}
+
+4. output.tf
+output "rds_endpoint" {
+  value = aws_db_instance.myrds.endpoint
+}
